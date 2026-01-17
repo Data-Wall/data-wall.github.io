@@ -31,23 +31,50 @@
 
     <section id="features" class="features">
       <h2>Features</h2>
-      <div class="feature-grid">
-        <div class="feature">
-          <h3>Column-Level ACL</h3>
-          <p>Define fine-grained access rules per column. Allow, deny, or mask sensitive data like SSNs, passwords, and PII.</p>
+
+      <div class="feature-showcase">
+        <div class="feature-card">
+          <div class="feature-image">
+            <img src="images/acl-tables.png" alt="Column-level ACL configuration showing allow, deny, and mask rules per column">
+          </div>
+          <div class="feature-content">
+            <h3>Column-Level ACL</h3>
+            <p>Define fine-grained access rules per column. Allow, deny, or mask sensitive data like SSNs, passwords, and PII. See at a glance which columns are protected.</p>
+          </div>
         </div>
-        <div class="feature">
-          <h3>SQL Lineage Analysis</h3>
-          <p>Trace how columns flow through SELECT queries, JOINs, subqueries, and expressions. Know exactly what data a query touches.</p>
+
+        <div class="feature-card reverse">
+          <div class="feature-image">
+            <img src="images/masked-query-with-lineage-graph.png" alt="SQL lineage graph showing data flow through JOINs and subqueries">
+          </div>
+          <div class="feature-content">
+            <h3>SQL Lineage Analysis</h3>
+            <p>Trace how columns flow through SELECT queries, JOINs, subqueries, and expressions. The lineage graph shows exactly what data a query touches — even through complex transformations.</p>
+          </div>
         </div>
-        <div class="feature">
-          <h3>Combination Guards</h3>
-          <p>Block queries that access dangerous column combinations. Prevent re-identification attacks like name + SSN together.</p>
+
+        <div class="feature-card">
+          <div class="feature-image">
+            <img src="images/combination-guard-error.png" alt="Combination guard blocking a query that accesses dangerous column combinations">
+          </div>
+          <div class="feature-content">
+            <h3>Combination Guards</h3>
+            <p>Block queries that access dangerous column combinations. Prevent re-identification attacks — like querying name + zip code + birthdate together — with clear error messages.</p>
+          </div>
         </div>
-        <div class="feature">
-          <h3>Data Masking</h3>
-          <p>Automatically mask sensitive values with redaction, hashing, nulls, or partial patterns like <code>j***@***.com</code>.</p>
+
+        <div class="feature-card reverse">
+          <div class="feature-image">
+            <img src="images/masked-query-results.png" alt="Query results showing masked email and phone values">
+          </div>
+          <div class="feature-content">
+            <h3>Data Masking</h3>
+            <p>Automatically mask sensitive values with redaction, hashing, nulls, or partial patterns like <code>***@***.***</code>. The AI gets useful data without seeing the sensitive bits.</p>
+          </div>
         </div>
+      </div>
+
+      <div class="feature-grid-small">
         <div class="feature">
           <h3>MCP Integration</h3>
           <p>Runs as a Model Context Protocol server. Drop it into Claude Desktop and your AI assistant can query safely.</p>
