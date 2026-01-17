@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Wall - SQL Firewall for AI Agents</title>
+  <meta name="description" content="Column-level access control and data lineage analysis for AI database access. Let Claude query your database safely.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">Data Wall</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="https://github.com/data-wall/datawall" class="btn btn-secondary">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>A SQL Firewall for AI Agents</h1>
+      <p class="tagline">Give Claude access to your database without giving away the keys. Column-level ACLs, data masking, and full query lineage analysis.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/data-wall/datawall/releases" class="btn btn-primary">Download</a>
+        <a href="https://github.com/data-wall/datawall" class="btn btn-secondary">View Source</a>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <div class="feature">
+          <h3>Column-Level ACL</h3>
+          <p>Define fine-grained access rules per column. Allow, deny, or mask sensitive data like SSNs, passwords, and PII.</p>
+        </div>
+        <div class="feature">
+          <h3>SQL Lineage Analysis</h3>
+          <p>Trace how columns flow through SELECT queries, JOINs, subqueries, and expressions. Know exactly what data a query touches.</p>
+        </div>
+        <div class="feature">
+          <h3>Combination Guards</h3>
+          <p>Block queries that access dangerous column combinations. Prevent re-identification attacks like name + SSN together.</p>
+        </div>
+        <div class="feature">
+          <h3>Data Masking</h3>
+          <p>Automatically mask sensitive values with redaction, hashing, nulls, or partial patterns like <code>j***@***.com</code>.</p>
+        </div>
+        <div class="feature">
+          <h3>MCP Integration</h3>
+          <p>Runs as a Model Context Protocol server. Drop it into Claude Desktop and your AI assistant can query safely.</p>
+        </div>
+        <div class="feature">
+          <h3>Debug UI</h3>
+          <p>Visualize query lineage graphs and test your ACL policies before deployment. No database required.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+      <h2>How It Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Define Your Schema</h3>
+          <p>Point Data Wall at your MySQL DDL file. It parses table definitions to understand your data model.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Set ACL Policies</h3>
+          <p>Write JSON rules for each sensitive column: who can access it, and how the data should be masked.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Connect Claude</h3>
+          <p>Add Data Wall to your Claude Desktop config. Claude queries through the firewall automatically.</p>
+        </div>
+      </div>
+      <div class="code-example">
+        <pre><code>{
+  "mcpServers": {
+    "data-wall": {
+      "command": "/path/to/datawall",
+      "args": [
+        "-schema", "schema.sql",
+        "-acl-policy", "policy.json"
+      ]
+    }
+  }
+}</code></pre>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Ready to secure your AI database access?</h2>
+      <p>Data Wall is open source under the FSL license. Download a binary or build from source.</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/data-wall/datawall/releases" class="btn btn-primary">Download Latest Release</a>
+        <a href="https://github.com/data-wall/datawall#quick-start" class="btn btn-secondary">Quick Start Guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Data Wall. Licensed under <a href="https://github.com/data-wall/datawall/blob/main/LICENSE.txt">FSL-1.1-MIT</a>.</p>
+  </footer>
+</body>
+</html>
