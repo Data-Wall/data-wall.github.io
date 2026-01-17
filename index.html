@@ -91,13 +91,13 @@
       <div class="steps">
         <div class="step">
           <div class="step-number">1</div>
-          <h3>Define Your Schema</h3>
-          <p>Point Data Wall at your MySQL DDL file. It parses table definitions to understand your data model.</p>
+          <h3>Set ACL Policies</h3>
+          <p>Write JSON rules for each sensitive column: who can access it, and how the data should be masked.</p>
         </div>
         <div class="step">
           <div class="step-number">2</div>
-          <h3>Set ACL Policies</h3>
-          <p>Write JSON rules for each sensitive column: who can access it, and how the data should be masked.</p>
+          <h3>Connect to MySQL</h3>
+          <p>Provide your database connection string. Data Wall introspects the schema automatically.</p>
         </div>
         <div class="step">
           <div class="step-number">3</div>
@@ -110,10 +110,10 @@
   "mcpServers": {
     "data-wall": {
       "command": "/path/to/datawall",
-      "args": [
-        "-schema", "schema.sql",
-        "-acl-policy", "policy.json"
-      ]
+      "args": ["-acl-policy", "policy.json"],
+      "env": {
+        "DATA_WALL_DSN": "user:pass@tcp(localhost:3306)/mydb"
+      }
     }
   }
 }</code></pre>
@@ -122,10 +122,10 @@
 
     <section class="cta-section">
       <h2>Ready to secure your AI database access?</h2>
-      <p>Data Wall is open source under the FSL license. Download a binary or build from source.</p>
+      <p>Data Wall is source available under the FSL license. Download a binary or view the source.</p>
       <div class="cta-buttons">
         <a href="https://github.com/data-wall/datawall/releases" class="btn btn-primary">Download Latest Release</a>
-        <a href="https://github.com/data-wall/datawall#quick-start" class="btn btn-secondary">Quick Start Guide</a>
+        <a href="https://github.com/data-wall/datawall" class="btn btn-secondary">View Source</a>
       </div>
     </section>
   </main>
